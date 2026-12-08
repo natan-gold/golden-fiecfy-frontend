@@ -1,0 +1,419 @@
+{
+  "info": {
+    "name": "Golden Fiecfy API (Spotify Clone)",
+    "description": "Collection completa da API RESTful Laravel 11/12 - Projeto Final Golden Fiecfy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticação (Sanctum)",
+      "item": [
+        {
+          "name": "Registrar Usuário (envia e-mail Mailtrap)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gold\",\n  \"email\": \"natan46091@fiec.edu.br\",\n  \"password\": \"12345678\"\n}"
+            },
+            "url": "{{base_url}}/register"
+          }
+        },
+        {
+          "name": "Login (gera Bearer Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Usuário Logado (/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Artistas",
+      "item": [
+        {
+          "name": "Listar Artistas (Paginado + Busca)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/artistas?search="
+          }
+        },
+        {
+          "name": "Buscar Artista por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/artistas/1"
+          }
+        },
+        {
+          "name": "Criar Artista",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Michael Jackson\",\n  \"genre\": \"Pop\"\n}"
+            },
+            "url": "{{base_url}}/artistas"
+          }
+        },
+        {
+          "name": "Atualizar Artista",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Michael Jackson\",\n  \"genre\": \"Pop / R&B\"\n}"
+            },
+            "url": "{{base_url}}/artistas/1"
+          }
+        },
+        {
+          "name": "Excluir Artista",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/artistas/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Álbuns",
+      "item": [
+        {
+          "name": "Listar Álbuns (Paginado + Eager Loading)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/albums?search="
+          }
+        },
+        {
+          "name": "Buscar Álbum por ID (com Músicas)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/albums/1"
+          }
+        },
+        {
+          "name": "Criar Álbum (com Upload de Capa)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "artist_id", "value": "1", "type": "text" },
+                { "key": "title", "value": "Thriller", "type": "text" },
+                { "key": "release_year", "value": "1982", "type": "text" },
+                { "key": "cover_img", "value": "", "type": "file" }
+              ]
+            },
+            "url": "{{base_url}}/albums"
+          }
+        },
+        {
+          "name": "Atualizar Álbum",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Thriller (Deluxe)\",\n  \"release_year\": 1982\n}"
+            },
+            "url": "{{base_url}}/albums/1"
+          }
+        },
+        {
+          "name": "Excluir Álbum (SoftDelete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/albums/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Músicas",
+      "item": [
+        {
+          "name": "Listar Músicas (Paginado + Busca)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/musicas?search="
+          }
+        },
+        {
+          "name": "Buscar Música por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/musicas/1"
+          }
+        },
+        {
+          "name": "Criar Música (com Upload MP3)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "album_id", "value": "1", "type": "text" },
+                { "key": "title", "value": "Billie Jean", "type": "text" },
+                { "key": "duration_seconds", "value": "294", "type": "text" },
+                { "key": "track_number", "value": "6", "type": "text" },
+                { "key": "audio_path", "value": "", "type": "file" }
+              ]
+            },
+            "url": "{{base_url}}/musicas"
+          }
+        },
+        {
+          "name": "Atualizar Música",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Billie Jean (Remastered)\"\n}"
+            },
+            "url": "{{base_url}}/musicas/1"
+          }
+        },
+        {
+          "name": "Excluir Música",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/musicas/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Playlists (Protegido + N:M + Lixeira)",
+      "item": [
+        {
+          "name": "Listar Minhas Playlists",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/playlists"
+          }
+        },
+        {
+          "name": "Criar Playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Treino Pesado\"\n}"
+            },
+            "url": "{{base_url}}/playlists"
+          }
+        },
+        {
+          "name": "Ver Playlist por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/playlists/1"
+          }
+        },
+        {
+          "name": "Atualizar Playlist",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Treino Pesado v2\"\n}"
+            },
+            "url": "{{base_url}}/playlists/1"
+          }
+        },
+        {
+          "name": "Adicionar Música na Playlist (N:M)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"song_id\": 1\n}"
+            },
+            "url": "{{base_url}}/playlists/1/songs"
+          }
+        },
+        {
+          "name": "Remover Música da Playlist (N:M)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/playlists/1/songs/1"
+          }
+        },
+        {
+          "name": "Excluir Playlist (vai para Lixeira)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/playlists/1"
+          }
+        },
+        {
+          "name": "Listar Lixeira (SoftDeletes)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/playlists/trash"
+          }
+        },
+        {
+          "name": "Restaurar Playlist da Lixeira",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/playlists/1/restore"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Deezer (Catálogo e Busca)",
+      "item": [
+        {
+          "name": "Top Músicas Deezer",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/deezer/chart"
+          }
+        },
+        {
+          "name": "Buscar Músicas na Deezer",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/deezer/search?q=Billie+Jean"
+          }
+        }
+      ]
+    }
+  ]
+}
